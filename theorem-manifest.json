@@ -1,0 +1,125 @@
+{
+  "library": "FourColorInsight",
+  "repo": "FourColor-01-ProofInsight",
+  "targets": [
+    "FourColorInsight",
+    "FourColorInsight.Gluing",
+    "FourColorInsight.UpstreamAdapter",
+    "FourColorInsight.TraceOrbit"
+  ],
+  "replayModules": [
+    "FourColorInsight.Gluing",
+    "FourColorInsight.UpstreamAdapter",
+    "FourColorInsight.TraceOrbit"
+  ],
+  "cacheModules": [
+    "Mathlib.Data.Fintype.Defs",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Infix",
+    "Mathlib.Data.List.Iterate",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.List.Perm.Basic",
+    "Mathlib.Data.List.Rotate",
+    "Mathlib.Data.Set.Card",
+    "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "Mathlib.Logic.Relation",
+    "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Data.List.OfFn"
+  ],
+  "runExperiment": true,
+  "forbiddenModules": "^(Solution|Challenge)(\\.|$)|^FourColor\\.(Final|Reducibility|Unavoidability|Config\\d|ConfigPack|Configs)(\\.|$)",
+  "forbiddenDeclarations": "^FourColor\\.(four_color_hypermap|reducibility_holds|unavoidability)(\\.|$)",
+  "theorems": [
+    {
+      "paper": "2.1",
+      "module": "FourColorInsight.ColorSymmetry",
+      "name": "FourColorInsight.ext_permute_iff",
+      "source": "FourColorInsight/ColorSymmetry.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "2.2",
+      "module": "FourColorInsight.ColorSymmetry",
+      "name": "FourColorInsight.samePattern_iff_exists_perm",
+      "source": "FourColorInsight/ColorSymmetry.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "2.3",
+      "module": "FourColorInsight.Gluing",
+      "name": "FourColorInsight.colorable_iff_shared_extension",
+      "source": "FourColorInsight/Gluing.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "2.3",
+      "module": "FourColorInsight.Gluing",
+      "name": "FourColorInsight.colorable_iff_matching_extensions",
+      "source": "FourColorInsight/Gluing.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorInsight.UpstreamAdapter",
+      "name": "FourColorInsight.ringTrace_iff_extension_image",
+      "source": "FourColorInsight/UpstreamAdapter.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorInsight.UpstreamAdapter",
+      "name": "FourColorInsight.contractTrace_iff_extension_image",
+      "source": "FourColorInsight/UpstreamAdapter.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.2",
+      "module": "FourColorInsight.UpstreamAdapter",
+      "name": "FourColorInsight.cReducible_iff_extension_coclosure",
+      "source": "FourColorInsight/UpstreamAdapter.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorInsight.UpstreamAdapter",
+      "name": "FourColorInsight.normalized_partial_trace_eq_of_pattern",
+      "source": "FourColorInsight/UpstreamAdapter.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorInsight.TraceOrbit",
+      "name": "FourColorInsight.eptrace_eq_iff_recolour_of_proper",
+      "source": "FourColorInsight/TraceOrbit.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorInsight.TraceOrbit",
+      "name": "FourColorInsight.improper_eptrace_collision",
+      "source": "FourColorInsight/TraceOrbit.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    }
+  ]
+}

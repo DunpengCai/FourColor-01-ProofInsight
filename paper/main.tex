@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\title{Boundary colourings and the ring trace in a Lean four-colour proof}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{center}\textbf{PARTIAL research result}\end{center}
+\begin{abstract}
+We formalize palette symmetry and gluing across a separator for proper colourings of simple graphs. We express the ring and contraction traces of the pinned Lean four-colour port as images of boundary-extension sets, and use those identities to restate its C-reducibility obligation. A nonzero first edge difference makes the existing normalized partial trace a complete invariant of the colour-permutation orbit. We give a certified collision when this hypothesis is removed. This is a partial study of the upstream proof.
+\end{abstract}
+\section{Scope and source}
+Robertson, Sanders, Seymour, and Thomas use ring colourings and reducibility in their proof \cite{rsst}. The Gonthier formalization and the Lean port use hypermap darts and cyclic edge differences \cite{gonthier,barish}. We compare against the pinned Lean definitions. The abstract gluing theorems use a Mathlib simple graph \cite{mathlib}, a labelled boundary, and a palette. An upstream colouring is a function on darts satisfying its hypermap colouring predicate. These are different types of data.
+
+\section{Extension and gluing}
+For a graph $H$, boundary map $b:I\to V(H)$, and assignment $\beta:I\to C$, define
+\[
+ E_H(b,\beta)\iff \exists c:V(H)\to C,\ 
+ \bigl(\forall xy\in E(H),\ c(x)\ne c(y)\bigr)\land c\circ b=\beta.
+\]
+\paragraph{2.1. Palette symmetry.}
+For a permutation $\pi$ of $C$, $E_H(b,\beta)$ is equivalent to
+$E_H(b,\pi\circ\beta)$. Apply $\pi$ to a witness and use its inverse for the converse.
+\paragraph{2.2. Equality patterns.}
+When $C$ is finite, two assignments agree on which pairs of positions have equal
+colours exactly when one equals the other followed by a permutation of $C$.
+Choose a representative position for each colour in the image of the first assignment.
+Both assignments on these positions are injective. The finite permutation
+extension lemma fills the unused colours, including the case of an empty boundary.
+\paragraph{2.3. Gluing.}
+Let $A\cup B=V(G)$ and suppose no edge joins $A\setminus B$ to $B\setminus A$.
+A proper colouring of $G$ exists exactly when some assignment on $A\cap B$
+extends to both induced graphs. Each edge is contained in at least one piece.
+Agreement makes the piecewise colouring well-defined. With a finite palette,
+it suffices to have a pair of extendible assignments with the same equality pattern.
+
+\section{A correspondence inside C-reducibility}
+\paragraph{3.1. Trace images.}
+Let the positions of a ring list $r$ be indexed by $\mathrm{Fin}(|r|)$.
+Restrict a dart colouring predicate to assignments on these positions and take
+the image under the upstream cyclic-difference function. This gives the
+upstream ring trace, and the same construction with its contraction predicate
+gives the contraction trace. Repeated darts in a list retain their required
+equalities through the extension witness.
+\paragraph{3.2. Reducibility obligation.}
+Substituting both image identities into the upstream
+coclosure condition of \texttt{CReducible} preserves its valid-contract field and
+the Kempe coclosure predicate. Figure~\ref{fig:flow} shows the substitutions.
+\input{figures/flow.tex}
+\paragraph{3.3. Normalization.}
+The existing normalized partial trace is invariant under injective recolouring.
+For the converse, suppose each first difference is nonzero. Its normalized
+tail determines the partial trace up to an edge permutation. Align the
+initial vertex colours by a translation in the four-element colour group.
+Successive differences then reconstruct the entire list. If the first
+difference is zero, the normalization can collapse distinct patterns,
+as with $(0,0,0)$ and $(0,0,1)$.
+
+\section{Verification and remaining research}
+The accompanying manifest links theorem numbers to complete Lean names and
+source modules. The separate release audit reports full signatures, allowed
+axioms, and the transitive declaration graph. The Lean experiment enumerates
+all boundary lists of lengths two through six and measures the cost of forming
+and deduplicating two kinds of keys. It is a comparison of those routines on
+those inputs. Replacing a production certificate or claiming a decrease in
+certificate count, rule complexity, build time, or memory would need a
+separate end-to-end experiment. No change is made to the configuration set.
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+\end{document}
+
+

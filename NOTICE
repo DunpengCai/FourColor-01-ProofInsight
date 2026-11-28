@@ -1,0 +1,2 @@
+Upstream FourColor source stems from RBarish-UTokyo/FourColorTheorem-Lean4 commit 20fa34599f5189dd569d96dd22f306c94ab1c446, as pinned by FourColorStudy commit aef0979891997ebd3be6a6b8de81eba5ae83a4e5. Preserve the upstream notices in upstream/fourcolor and source comments. See SOURCE_ORIGIN.md.
+
