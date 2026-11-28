@@ -18,10 +18,10 @@ $theorems = @($project.theorems)
 $roots = @($theorems.name)
 if ($roots.Count -eq 0 -or @($roots | Sort-Object -Unique).Count -ne $roots.Count) { throw 'Invalid theorem manifest.' }
 $axSrc = Join-Path $Results 'DeclarationAudit.lean'
-$leanLines = @("import $($project.library)",'set_option pp.universes true','set_option pp.explicit true')
+$leanLines = @("import $($project.library)")
 foreach ($name in $roots) {
     if ($name -cnotmatch '^[A-Za-z][A-Za-z0-9_.]*$') { throw "Invalid declaration name $name" }
-    $leanLines += @("#check @$name", "#print axioms $name")
+    $leanLines += @("set_option pp.universes true in","set_option pp.explicit true in","#check @$name", "#print axioms $name")
 }
 Set-Content -LiteralPath $axSrc -Encoding utf8 -Value $leanLines
 $graphPath = Join-Path $Results 'proof-dependencies.ndjson'
@@ -58,7 +58,7 @@ try {
                 Invoke-ResearchNative lake @('env','lean','--run','scripts/Experiment.lean') $invocation (Join-Path $Results 'experiment.txt')
             }
         }
-    } | Tee-Object -FilePath $invocation -Append | Out-Host
+    } | Tee-Object -FilePath (Join-Path $Results 'build-lock.log') | Out-Host
     $infos = foreach ($line in Get-Content -LiteralPath $axPath -Encoding utf8) {
         $message = $line | ConvertFrom-Json -ErrorAction Stop
         if ($message.data -isnot [string] -or $message.severity -cnotin @('information','warning','error') -or $message.severity -ceq 'error') {
@@ -136,4 +136,5 @@ catch {
     throw
 }
 finally { Pop-Location }
+
 
