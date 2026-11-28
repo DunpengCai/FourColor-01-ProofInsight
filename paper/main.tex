@@ -9,7 +9,7 @@
 \maketitle
 \begin{center}\textbf{PARTIAL research result}\end{center}
 \begin{abstract}
-We formalize palette symmetry and gluing across a separator for proper colourings of simple graphs. We express the ring and contraction traces of the pinned Lean four-colour port as images of boundary-extension sets, and use those identities to restate its C-reducibility obligation. A nonzero first edge difference makes the existing normalized partial trace a complete invariant of the colour-permutation orbit. We give a certified collision when this hypothesis is removed. This is a partial study of the upstream proof.
+We formalize palette symmetry and gluing across a separator for proper colourings of simple graphs. We express the ring and contraction traces of the pinned Lean four-colour port as images of boundary-extension sets, and use those identities to restate its C-reducibility obligation. A nonzero first edge difference makes the existing normalized partial trace a complete invariant of the colour-permutation orbit. We give a certified collision when this hypothesis is removed. A normalized-image theorem deduplicates the contract-trace obligations of C-reducibility while preserving their semantics. This is a partial study of the upstream proof.
 \end{abstract}
 \section{Scope and source}
 Robertson, Sanders, Seymour, and Thomas use ring colourings and reducibility in their proof \cite{rsst}. The Gonthier formalization and the Lean port use hypermap darts and cyclic edge differences \cite{gonthier,barish}. We compare against the pinned Lean definitions. The abstract gluing theorems use a Mathlib simple graph \cite{mathlib}, a labelled boundary, and a palette. An upstream colouring is a function on darts satisfying its hypermap colouring predicate. These are different types of data.
@@ -58,6 +58,20 @@ Successive differences then reconstruct the entire list. If the first
 difference is zero, the normalization can collapse distinct patterns,
 as with $(0,0,0)$ and $(0,0,1)$.
 
+\paragraph{3.4. Testing one normalized representative.}
+For a trace with nonzero first entry, replace it by the existing canonical
+tail prefixed with $\mathrm{Color1}$. Keep every other trace unchanged.
+Two proper-headed traces have the same new key exactly when an edge-colour
+permutation relates them. The upstream Kempe coclosure is invariant under
+these permutations for any target predicate. It follows that the actual
+C-reducibility obligation can quantify over the normalized image of the
+contract extension set. Keeping the improper-headed cases preserves every
+obligation without an added premise on the input ring.
+
+For lists of length six, the finite harness produces 1,024 distinct raw
+cyclic trace keys and 392 normalized keys. The check enumerates all 4,096
+lists, without imposing a particular hypermap or contraction.
+
 \section{Verification and remaining research}
 The accompanying manifest links theorem numbers to complete Lean names and
 source modules. The separate release audit reports full signatures, allowed
@@ -71,5 +85,6 @@ separate end-to-end experiment. No change is made to the configuration set.
 \bibliographystyle{plainurl}
 \bibliography{references}
 \end{document}
+
 
 

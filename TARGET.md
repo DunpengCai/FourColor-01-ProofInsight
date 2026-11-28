@@ -6,4 +6,7 @@ The structural milestone concerns simple graphs on any vertex type, a labelled b
 
 The upstream milestone uses the actual dart-ring definitions in FourColor, including the cyclic difference trace and the normalized partial trace. The general graph theory uses Mathlib alone. Neither the structural modules nor the adapter may import the old global four-colour proof or the complete reducibility or unavoidability core.
 
+The normalized-image milestone tests one representative of each proper-headed trace orbit and keeps each improper-headed input. Its validity is checked against the actual coclosure predicate.
+
 Any simplification claim requires a semantic comparison and measured evidence on the changed step.
+

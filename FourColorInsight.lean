@@ -1,3 +1,4 @@
 import FourColorInsight.Gluing
-import FourColorInsight.TraceOrbit
+import FourColorInsight.NormalizedObligation
+
 

@@ -1,4 +1,4 @@
-import FourColorInsight.TraceOrbit
+import FourColorInsight.NormalizedObligation
 
 open FourColor
 
@@ -16,7 +16,7 @@ private def countKeys [BEq α] (key : Colseq → α) (xs : List Colseq) : IO (Na
   pure (count, (← IO.monoNanosNow) - t)
 
 def main : IO Unit := do
-  IO.println "n,total,proper,pattern_all,trace_all,pattern_proper,trace_proper,pattern_ns,trace_ns"
+  IO.println "n,total,proper,pattern_all,trace_all,pattern_proper,trace_proper,pattern_ns,trace_ns,raw_cyclic,normalized_cyclic,raw_cyclic_ns,normalized_cyclic_ns"
   for n in [2, 3, 4, 5, 6] do
     let all := colourings n
     let proper := all.filter (properTrace ∘ ptrace)
@@ -25,5 +25,8 @@ def main : IO Unit := do
     let (c, t) ← countKeys equalityPattern proper
     let (d, s) ← countKeys eptrace proper
     if c != d then throw (IO.userError s!"orbit count mismatch at n={n}")
-    IO.println s!"{n},{all.length},{proper.length},{a},{b},{c},{d},{t},{s}"
+    let (raw, rawNs) ← countKeys trace all
+    let (normalized, normalizedNs) ← countKeys (FourColorInsight.normalizeTrace ∘ trace) all
+    IO.println s!"{n},{all.length},{proper.length},{a},{b},{c},{d},{t},{s},{raw},{normalized},{rawNs},{normalizedNs}"
+
 

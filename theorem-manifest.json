@@ -5,12 +5,14 @@
     "FourColorInsight",
     "FourColorInsight.Gluing",
     "FourColorInsight.UpstreamAdapter",
-    "FourColorInsight.TraceOrbit"
+    "FourColorInsight.TraceOrbit",
+    "FourColorInsight.NormalizedObligation"
   ],
   "replayModules": [
     "FourColorInsight.Gluing",
     "FourColorInsight.UpstreamAdapter",
-    "FourColorInsight.TraceOrbit"
+    "FourColorInsight.TraceOrbit",
+    "FourColorInsight.NormalizedObligation"
   ],
   "cacheModules": [
     "Mathlib.Data.Fintype.Defs",
@@ -117,6 +119,33 @@
       "module": "FourColorInsight.TraceOrbit",
       "name": "FourColorInsight.improper_eptrace_collision",
       "source": "FourColorInsight/TraceOrbit.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.4",
+      "module": "FourColorInsight.NormalizedObligation",
+      "name": "FourColorInsight.normalizeTrace_eq_iff_permt",
+      "source": "FourColorInsight/NormalizedObligation.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.4",
+      "module": "FourColorInsight.NormalizedObligation",
+      "name": "FourColorInsight.coclosure_normalize_iff",
+      "source": "FourColorInsight/NormalizedObligation.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.4",
+      "module": "FourColorInsight.NormalizedObligation",
+      "name": "FourColorInsight.cReducible_iff_normalized_extension_image",
+      "source": "FourColorInsight/NormalizedObligation.lean",
       "type_record": "declaration-audit.ndjson",
       "transitive_record": "proof-dependencies.ndjson",
       "verification": "pending_clean_run"
