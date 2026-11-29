@@ -4,12 +4,12 @@
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \title{Boundary colourings and the ring trace in a Lean four-colour proof}
-\date{28 November 2026}
+\date{29 November 2026}
 \begin{document}
 \maketitle
-\begin{center}\textbf{PARTIAL research result}\end{center}
+\begin{center}\textbf{Verified simplification of certificate final coverage}\end{center}
 \begin{abstract}
-We formalize palette symmetry and gluing across a separator for proper colourings of simple graphs. We express the ring and contraction traces of the pinned Lean four-colour port as images of boundary-extension sets, and use those identities to restate its C-reducibility obligation. A nonzero first edge difference makes the existing normalized partial trace a complete invariant of the colour-permutation orbit. We give a certified collision when this hypothesis is removed. A normalized-image theorem deduplicates the contract-trace obligations of C-reducibility while preserving their semantics. This is a partial study of the upstream proof.
+We formalize palette symmetry and gluing across a separator for proper colourings of simple graphs. We express the ring and contraction traces of the pinned Lean four-colour port as images of boundary-extension sets, and use those identities to restate its C-reducibility obligation. A nonzero first edge difference makes the existing normalized partial trace a complete invariant of the colour-permutation orbit. We give a certified collision when this hypothesis is removed. A normalized-image theorem deduplicates the contract-trace obligations of C-reducibility while preserving their semantics. We also prove a compact final coverage check and run it on three original configurations.
 \end{abstract}
 \section{Scope and source}
 Robertson, Sanders, Seymour, and Thomas use ring colourings and reducibility in their proof \cite{rsst}. The Gonthier formalization and the Lean port use hypermap darts and cyclic edge differences \cite{gonthier,barish}. We compare against the pinned Lean definitions. The abstract gluing theorems use a Mathlib simple graph \cite{mathlib}, a labelled boundary, and a palette. An upstream colouring is a function on darts satisfying its hypermap colouring predicate. These are different types of data.
@@ -72,19 +72,69 @@ For lists of length six, the finite harness produces 1,024 distinct raw
 cyclic trace keys and 392 normalized keys. The check enumerates all 4,096
 lists, without imposing a particular hypermap or contraction.
 
+\section{Compact final check in the production certificate}
+\label{sec:production}
+The pinned command \texttt{\#engine\_certify} produces checkpoints and
+certifies their initial condition, intermediate rounds and final coverage.
+Its final kernel proof evaluates \texttt{checkFinalB}, which re-expands
+the last checkpoint before testing coverage of the contract program.
+The command already stores the checkpoint in a compact layout.
+
+For a ring of size $r$, a positive grade $k$ has
+$\binom{r}{2k}2^{2k-1}$ positions. Interchanging colours 2 and 3
+exchanges the two halves of that grade. Each orbit therefore has a
+unique low-half position, as proved by
+\texttt{checkpoint\_pos\_low\_iff\_partner\_high}.
+Grade zero retains the fixed all-colour-1 position whenever it exists.
+The contract dynamic program has no set bits outside the valid layout.
+Its denotation is stable under edge-colour permutations by the semantics
+of proper colouring of the contract program.
+
+Write $C$ for the contract bitset and $H$ for a compact checkpoint.
+When these invariants hold,
+\[
+  \operatorname{covered}(\operatorname{lowHalf}(C),H)
+  =\operatorname{covered}(C,\operatorname{expand}(H)).
+\]
+The equality uses the compactness of $H$. A separate implication lets the
+kernel certify full coverage directly from a successful compact check.
+It uses the network and ring-size conditions. The adapted command selects
+either kernel proof of the same final proposition.
+The native discovery loop and the kernel checks for initialization
+and intermediate rounds run the same code in both modes.
+The terminal declaration in both cases is \texttt{CfReducible}.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Configuration & Ring size & Full layout slots & Compact layout slots \\
+\hline
+\texttt{Cf001} & 6 & 183 & 92 \\
+\texttt{Cf009} & 10 & 14,763 & 7,382 \\
+\texttt{Cf511} & 14 & 1,195,743 & 597,872 \\
+\hline
+\end{tabular}
+\end{center}
+The layout counts include unset positions. The actual contract traces
+decrease from 90 to 45 for \texttt{Cf001}, from 2,976 to 1,488 for
+\texttt{Cf009}, and from 44,400 to 22,200 for \texttt{Cf511}. The
+number of grades compared remains 4, 6, and 8, respectively. The release
+audit records three paired measurements per configuration. It records the kernel final
+phase, whole-process wall time, process peak working set, and checkpoint
+and object sizes. The generated proof for each trial is checked for
+its use of the selected final coverage lemma.
+
 \section{Verification and remaining research}
 The accompanying manifest links theorem numbers to complete Lean names and
 source modules. The separate release audit reports full signatures, allowed
 axioms, and the transitive declaration graph. The Lean experiment enumerates
 all boundary lists of lengths two through six and measures the cost of forming
 and deduplicating two kinds of keys. It is a comparison of those routines on
-those inputs. Replacing a production certificate or claiming a decrease in
-certificate count, rule complexity, build time, or memory would need a
-separate end-to-end experiment. No change is made to the configuration set.
+those inputs. The certificate comparison concerns the final coverage rule for the three
+selected configurations. The release audit reports checkpoint counts,
+runtime and memory per case. A complete build with every upstream
+configuration remains a separate benchmark.
 
 \bibliographystyle{plainurl}
 \bibliography{references}
 \end{document}
-
-
-

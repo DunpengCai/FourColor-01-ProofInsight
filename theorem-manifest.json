@@ -6,31 +6,44 @@
     "FourColorInsight.Gluing",
     "FourColorInsight.UpstreamAdapter",
     "FourColorInsight.TraceOrbit",
-    "FourColorInsight.NormalizedObligation"
+    "FourColorInsight.NormalizedObligation",
+    "FourColorInsight.PackedContract",
+    "FourColorInsight.HalfCoverage",
+    "FourColorInsight.ProductionGenerator",
+    "+FourColor.CfReducible",
+    "+FourColor.Reducibility.Nets6",
+    "+FourColor.Reducibility.Nets10",
+    "+FourColor.Reducibility.Nets14"
   ],
   "replayModules": [
     "FourColorInsight.Gluing",
     "FourColorInsight.UpstreamAdapter",
     "FourColorInsight.TraceOrbit",
-    "FourColorInsight.NormalizedObligation"
+    "FourColorInsight.NormalizedObligation",
+    "FourColorInsight.PackedContract",
+    "FourColorInsight.HalfCoverage"
   ],
   "cacheModules": [
+    "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
     "Mathlib.Data.Fintype.Defs",
     "Mathlib.Data.List.Basic",
     "Mathlib.Data.List.Infix",
     "Mathlib.Data.List.Iterate",
     "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.List.OfFn",
     "Mathlib.Data.List.Perm.Basic",
     "Mathlib.Data.List.Rotate",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Data.Nat.Choose.Basic",
     "Mathlib.Data.Set.Card",
     "Mathlib.GroupTheory.Perm.Cycle.Basic",
-    "Mathlib.Logic.Relation",
-    "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
     "Mathlib.Logic.Equiv.Fintype",
-    "Mathlib.Data.List.OfFn"
+    "Mathlib.Logic.Relation",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Zify"
   ],
   "runExperiment": true,
-  "forbiddenModules": "^(Solution|Challenge)(\\.|$)|^FourColor\\.(Final|Reducibility|Unavoidability|Config\\d|ConfigPack|Configs)(\\.|$)",
+  "forbiddenModules": "^(Solution|Challenge)(\\.|$)|^FourColor\\.(Final|FourColorThm|Combinatorial4ct|Unavoidability)(\\.|$)|^FourColor\\.Reducibility($|\\.Cf[0-9]+(\\.|$))",
   "forbiddenDeclarations": "^FourColor\\.(four_color_hypermap|reducibility_holds|unavoidability)(\\.|$)",
   "theorems": [
     {
@@ -146,6 +159,96 @@
       "module": "FourColorInsight.NormalizedObligation",
       "name": "FourColorInsight.cReducible_iff_normalized_extension_image",
       "source": "FourColorInsight/NormalizedObligation.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.PackedContract",
+      "name": "FourColorInsight.validTrace_permuted",
+      "source": "FourColorInsight/PackedContract.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.PackedContract",
+      "name": "FourColorInsight.exists_grade_trace",
+      "source": "FourColorInsight/PackedContract.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.PackedContract",
+      "name": "FourColorInsight.dpP1_split_bit_bound",
+      "source": "FourColorInsight/PackedContract.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.PackedContract",
+      "name": "FourColorInsight.den_dpP1_permt",
+      "source": "FourColorInsight/PackedContract.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.HalfCoverage",
+      "name": "FourColorInsight.checkpoint_pos_low_iff_partner_high",
+      "source": "FourColorInsight/HalfCoverage.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.HalfCoverage",
+      "name": "FourColorInsight.coveredHalf_eq_covered_expand",
+      "source": "FourColorInsight/HalfCoverage.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.HalfCoverage",
+      "name": "FourColorInsight.checkFinal_eq_checkFinalHalfB",
+      "source": "FourColorInsight/HalfCoverage.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.HalfCoverage",
+      "name": "FourColorInsight.checkpointHalf_eq_powMask",
+      "source": "FourColorInsight/HalfCoverage.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.HalfCoverage",
+      "name": "FourColorInsight.covered_of_coveredHalf",
+      "source": "FourColorInsight/HalfCoverage.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "4",
+      "module": "FourColorInsight.HalfCoverage",
+      "name": "FourColorInsight.checkFinal_of_checkFinalHalfB",
+      "source": "FourColorInsight/HalfCoverage.lean",
       "type_record": "declaration-audit.ndjson",
       "transitive_record": "proof-dependencies.ndjson",
       "verification": "pending_clean_run"

@@ -10,3 +10,7 @@ The normalized-image milestone tests one representative of each proper-headed tr
 
 Any simplification claim requires a semantic comparison and measured evidence on the changed step.
 
+
+## Production continuation
+
+For any network and program meeting the published `checkFinal_eq_checkFinalHalfB` hypotheses, the compact final checker has exactly the original Boolean result. The comparison acts on the real final-check phase of selected production certificates. Record successful proofs, dimensions, rounds, checkpoint count and bytes, final-check time, whole invocation time, and peak working set. Compare performance and structural changes separately.

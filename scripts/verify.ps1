@@ -2,7 +2,10 @@
 param(
     [Parameter(Mandatory)][string] $Results,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string] $SourceCommit,
-    [switch] $SkipCacheFetch
+    [switch] $SkipCacheFetch,
+    [string] $PythonExecutable = $(if (Test-Path (Join-Path $env:LOCALAPPDATA "LightScience/venv/Scripts/python.exe")) {
+        Join-Path $env:LOCALAPPDATA "LightScience/venv/Scripts/python.exe"
+    } else { "python" })
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'BuildLock.ps1')
@@ -41,6 +44,33 @@ Push-Location -LiteralPath $root
 try {
     @("SourceCommit=$SourceCommit", "LeanToolchain=$($metadata.toolchain)") |
         Set-Content -LiteralPath $invocation -Encoding utf8
+    if (Test-Path -LiteralPath (Join-Path $root '.git')) {
+        $headPath = Join-Path $Results 'verified-head.txt'
+        $statusPath = Join-Path $Results 'verified-worktree-status.txt'
+        Invoke-ResearchNative git @('rev-parse','HEAD') $invocation $headPath
+        Invoke-ResearchNative git @('status','--porcelain','--untracked-files=all') $invocation $statusPath
+        if ((Get-Content -LiteralPath $headPath -Raw).Trim() -cne $SourceCommit -or
+            (Get-Item -LiteralPath $statusPath).Length -ne 0) {
+            throw 'The named Git commit must be checked out in a clean worktree.'
+        }
+        $metadata['source_binding'] = 'clean-git-worktree'
+    } else {
+        $metadata['source_binding'] = 'standalone-source'
+    }
+    $vendor=Get-Content -LiteralPath 'reports/production-vendor-scope.json' -Raw | ConvertFrom-Json
+    foreach($entry in @($vendor.lean_sources) + @($vendor.certificate_input_wrappers)){
+        $relative=if($entry.module){"upstream/fourcolor/$($entry.path)"}else{$entry.path}
+        if((Get-FileHash -LiteralPath $relative -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256){
+            throw "Pinned production input differs: $relative"
+        }
+    }
+    $regenerated=Join-Path $Results 'ProductionGenerator.regenerated.lean'
+    Invoke-ResearchNative $PythonExecutable @('-X','utf8','scripts/generate_production.py','generator',
+        'upstream/fourcolor/FourColor/Engine/Gen.lean',$regenerated) $invocation
+    if((Get-FileHash -LiteralPath $regenerated).Hash -cne
+        (Get-FileHash -LiteralPath 'FourColorInsight/ProductionGenerator.lean').Hash){
+        throw 'The checked-in production adapter differs from deterministic regeneration.'
+    }
     . {
         Invoke-FourColorBuildLock {
             Invoke-ResearchNative lake @('--version') $invocation
@@ -54,6 +84,7 @@ try {
             foreach ($module in @($project.replayModules)) {
                 Invoke-ResearchNative lake @('env','leanchecker','--verbose',$module) $invocation
             }
+            Invoke-ResearchNative lake @('env','lean','scripts/Contract-Stats.lean') $invocation (Join-Path $Results 'production-space.csv')
             if ($project.runExperiment) {
                 Invoke-ResearchNative lake @('env','lean','--run','scripts/Experiment.lean') $invocation (Join-Path $Results 'experiment.txt')
             }
@@ -122,6 +153,54 @@ try {
         $printed = @($audit | Where-Object { $_.name -ceq $name })[0].axioms
         if (!$foundAxioms.SetEquals([string[]]$printed)) { throw "Dependency and axiom output disagree for $name" }
     }
+    $productionFixtures = @('Cf001','Cf009','Cf511')
+    $productionWork = "$Results-production-work"
+    $benchmarkArgs = @{
+        LakeRoot=$root
+        FixtureRoot=(Join-Path $root 'benchmarks/upstream-fixtures')
+        OutputDirectory=$productionWork
+        Fixtures=$productionFixtures
+        Trials=3
+    }
+    & (Join-Path $PSScriptRoot 'Measure-Certificates.ps1') @benchmarkArgs
+    $measures=@(Import-Csv -LiteralPath (Join-Path $productionWork 'summary.csv'))
+    if ($measures.Count -ne 2 * $productionFixtures.Count) { throw 'Incomplete paired production benchmark.' }
+    foreach ($fixture in $productionFixtures) {
+        $baseline=@($measures | Where-Object { $_.fixture -ceq $fixture -and $_.mode -ceq 'baseline' })
+        $candidate=@($measures | Where-Object { $_.fixture -ceq $fixture -and $_.mode -ceq 'candidate' })
+        if ($baseline.Count -ne 1 -or $candidate.Count -ne 1 -or
+            $baseline[0].successfulTrials -ne 3 -or $candidate[0].successfulTrials -ne 3 -or
+            $baseline[0].finalLemma -cne 'FourColor.Engine.checkFinal_eq_checkFinalB' -or
+            $candidate[0].finalLemma -cne 'FourColorInsight.checkFinal_of_checkFinalHalfB') {
+            throw "Missing verified production cases for $fixture."
+        }
+        foreach ($field in 'ring','rounds','checkpoints','checkpointBytes') {
+            if($baseline[0].$field -cne $candidate[0].$field){
+                throw "Unexpected $field divergence for $fixture."
+            }
+        }
+    }
+    $benchEvidence = Join-Path $Results 'production-benchmark'
+    $null=New-Item -Path $benchEvidence -ItemType Directory
+    foreach($file in Get-ChildItem -LiteralPath $productionWork -Recurse -File){
+        if ($file.Extension -cnotin @('.lean','.json','.jsonl','.csv','.log','.txt')) {continue}
+        $path=$file.FullName.Substring($productionWork.Length+1)
+        $dest=Join-Path $benchEvidence $path
+        $null=New-Item -Path (Split-Path -Parent $dest) -ItemType Directory -Force
+        Copy-Item -LiteralPath $file.FullName -Destination $dest
+    }
+    $space=@(Import-Csv -LiteralPath (Join-Path $Results 'production-space.csv'))
+    if (($space.configuration -join ',') -cne ($productionFixtures -join ',')) {
+        throw 'Unexpected production bit-count fixtures.'
+    }
+    foreach($row in $space){
+        $gap=2*[int]$row.half_contract_representatives-[int]$row.full_contract_traces
+        if($gap -lt 0 -or $gap -gt 1 -or $row.full_grade_tests -ne $row.half_grade_tests){
+            throw "Invalid compact production count for $($row.configuration)."
+        }
+    }
+    $metadata['production_benchmark'] = $measures
+    $metadata['production_space'] = $space
     $metadata['finished'] = Get-Date -Format o
     $metadata['verification_status'] = 'pass'
     $metadata['replay_scope'] = 'Named endpoint modules; imported modules trusted by the supplemental replayer'
@@ -136,5 +215,3 @@ catch {
     throw
 }
 finally { Pop-Location }
-
-

@@ -5,12 +5,13 @@ function Invoke-ResearchNative {
         [Parameter(Mandatory)] [string] $Log,
         [string] $Capture
     )
+    $resolved = (Get-Command -Name $Executable -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     $ErrorActionPreference = 'Continue'
     $PSNativeCommandUseErrorActionPreference = $false
-    "$(Get-Date -Format o) cwd=$((Get-Location).Path) command=$Executable $($Arguments | ConvertTo-Json -Compress)" |
+    "$(Get-Date -Format o) cwd=$((Get-Location).Path) command=$resolved $($Arguments | ConvertTo-Json -Compress)" |
         Tee-Object -FilePath $Log -Append | Out-Host
     if ($Capture) { Set-Content -LiteralPath $Capture -Value '' -NoNewline -Encoding utf8 }
-    & $Executable @Arguments 2>&1 | ForEach-Object {
+    & $resolved @Arguments 2>&1 | ForEach-Object {
         $line = $_.ToString()
         if ($Capture) { Add-Content -LiteralPath $Capture -Value $line -Encoding utf8 }
         $line
@@ -19,4 +20,3 @@ function Invoke-ResearchNative {
     "$(Get-Date -Format o) exit=$code" | Tee-Object -FilePath $Log -Append | Out-Host
     if ($code -ne 0) { throw "$Executable exited with $code; see $Log" }
 }
-

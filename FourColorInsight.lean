@@ -1,4 +1,3 @@
 import FourColorInsight.Gluing
 import FourColorInsight.NormalizedObligation
-
-
+import FourColorInsight.HalfCoverage

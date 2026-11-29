@@ -1,0 +1,312 @@
+{
+  "frozen_baseline": "aef0979891997ebd3be6a6b8de81eba5ae83a4e5",
+  "upstream_revision": "20fa34599f5189dd569d96dd22f306c94ab1c446",
+  "lean_sources": [
+    {
+      "module": "FourColor.CfColor",
+      "path": "FourColor/CfColor.lean",
+      "sha256": "78491865302ca48d32657c055213baa65ece7b68e4cb92e47eb8d0b948dbb9f7"
+    },
+    {
+      "module": "FourColor.CfContract",
+      "path": "FourColor/CfContract.lean",
+      "sha256": "8013ed0515b5012a1c48c60d84ca5ffcf7ffd061a46eeec0862aefa01f4f0d8f"
+    },
+    {
+      "module": "FourColor.CfContract.Band",
+      "path": "FourColor/CfContract/Band.lean",
+      "sha256": "5c18d090729c1182c3c365d8dc1396b7f84e1c5e4917ab56f59d7e78d6f6b715"
+    },
+    {
+      "module": "FourColor.CfContract.Correct",
+      "path": "FourColor/CfContract/Correct.lean",
+      "sha256": "f23abb38b58de6921db521a7da489b7ba08848f2315c01e8edfe06737628280d"
+    },
+    {
+      "module": "FourColor.CfContract.Enum",
+      "path": "FourColor/CfContract/Enum.lean",
+      "sha256": "faa9681779b6ec78b021b72cd47f775dd1945abd42645b5dd525ac6ae6206c7e"
+    },
+    {
+      "module": "FourColor.CfContract.Ext",
+      "path": "FourColor/CfContract/Ext.lean",
+      "sha256": "fc5557a362c6c02a94083a191d5986bba4a782aefb4f0edeaee70b66edade57d"
+    },
+    {
+      "module": "FourColor.CfContract.Prog",
+      "path": "FourColor/CfContract/Prog.lean",
+      "sha256": "ffef9a011aef325b8b6035f015d3048ad17e0b72010dea03c446416990f92ad2"
+    },
+    {
+      "module": "FourColor.CfContract.Sparse",
+      "path": "FourColor/CfContract/Sparse.lean",
+      "sha256": "fe4f70680c0378c3b4282ae13250fd39f3d1363e5a339a3c505eec80840b295d"
+    },
+    {
+      "module": "FourColor.CfContract.Spec",
+      "path": "FourColor/CfContract/Spec.lean",
+      "sha256": "8a7605adee1378f59908acb21d4fa3203c82fd62c2c35268a3c898693d5052b1"
+    },
+    {
+      "module": "FourColor.CfMap",
+      "path": "FourColor/CfMap.lean",
+      "sha256": "37a20f204c98e1047ce11a8916e144d23d275865273cdad600052bf71eba367b"
+    },
+    {
+      "module": "FourColor.CfMap.CompExt",
+      "path": "FourColor/CfMap/CompExt.lean",
+      "sha256": "eb7431b515137ae111d8abbc82f7764859cb1b2c125ac65aebe70b6489d5dee3"
+    },
+    {
+      "module": "FourColor.CfMap.ExtA",
+      "path": "FourColor/CfMap/ExtA.lean",
+      "sha256": "abfa49bc9092c64709ab3f63146a57a2aa62d6972fdea1f73a13ed0f4184eeac"
+    },
+    {
+      "module": "FourColor.CfMap.ExtUN",
+      "path": "FourColor/CfMap/ExtUN.lean",
+      "sha256": "80f5cebe991584892ea0154a484ec607b4fd2b90443985d2cd61ac1c1c474e6c"
+    },
+    {
+      "module": "FourColor.CfMap.Map",
+      "path": "FourColor/CfMap/Map.lean",
+      "sha256": "e70725010abba5e0b45bb9cd1ea9785964b53288b1b1e023fafc55d7297a51d4"
+    },
+    {
+      "module": "FourColor.CfMap.Prog",
+      "path": "FourColor/CfMap/Prog.lean",
+      "sha256": "72f2075d31f9f5d8d050d923adf8a3d6a4b00dc30212c0561fca40cf948e4a9b"
+    },
+    {
+      "module": "FourColor.CfMap.Ring",
+      "path": "FourColor/CfMap/Ring.lean",
+      "sha256": "b05d9e51f6f98928aa0c77cb33197d02fbbc4a3d5ebf619e60c05af41ef811cb"
+    },
+    {
+      "module": "FourColor.CfReducible",
+      "path": "FourColor/CfReducible.lean",
+      "sha256": "560fdfd81119ada8874e2f66aa9c511780e47b2dbae6ee1afc9fb0cd5ccd3936"
+    },
+    {
+      "module": "FourColor.Chromogram",
+      "path": "FourColor/Chromogram.lean",
+      "sha256": "fb8ed9113a26fe70a6180088a7809305f25709f5a972a98b6a6d083f48b4772c"
+    },
+    {
+      "module": "FourColor.Color",
+      "path": "FourColor/Color.lean",
+      "sha256": "5cbf84823139bd1ad288d7839e5d894dfdbd1ad0469eec6d1b25da9c65b1f351"
+    },
+    {
+      "module": "FourColor.Coloring",
+      "path": "FourColor/Coloring.lean",
+      "sha256": "0fb2aaf3519217848a481f9e9b1589eb881957e326604c6fe21b009e888d557c"
+    },
+    {
+      "module": "FourColor.Configurations",
+      "path": "FourColor/Configurations.lean",
+      "sha256": "c686bcc18c3d8af8e5bfd01e01bf4c98fe159cfeb7f6adbe5f35d8942748544c"
+    },
+    {
+      "module": "FourColor.Engine.Bits",
+      "path": "FourColor/Engine/Bits.lean",
+      "sha256": "1e4e1a34ca0c154aa96bd0af6bc490030705f89ddf8d64617c795ab1acb09227"
+    },
+    {
+      "module": "FourColor.Engine.Check",
+      "path": "FourColor/Engine/Check.lean",
+      "sha256": "edd05ea92625d627ffb21acc095b9f528b7af8088bbc4edd700e46aeb9e7f6f7"
+    },
+    {
+      "module": "FourColor.Engine.CheckChunk",
+      "path": "FourColor/Engine/CheckChunk.lean",
+      "sha256": "e896cbc7c4fdb19b2ebc39a8f0e0c6fe80df630893c6a945a86c0c514bb43ac3"
+    },
+    {
+      "module": "FourColor.Engine.Chunk",
+      "path": "FourColor/Engine/Chunk.lean",
+      "sha256": "e6ba2884f1f5072f1cbebf77cf0498b8452f5ad65cc3a87a178ce81bdb7a361c"
+    },
+    {
+      "module": "FourColor.Engine.ColorDP",
+      "path": "FourColor/Engine/ColorDP.lean",
+      "sha256": "6de29ede93c6500ad89294e3f46f191cd64edff50e0143d2ba379f9d58ad113e"
+    },
+    {
+      "module": "FourColor.Engine.DPChunk",
+      "path": "FourColor/Engine/DPChunk.lean",
+      "sha256": "7a0214743891cbacc8a36245695e8650289217e45eae952619593bd335091ad2"
+    },
+    {
+      "module": "FourColor.Engine.Gen",
+      "path": "FourColor/Engine/Gen.lean",
+      "sha256": "448abc0a1b852d12cc5e8b8cd31be6d56e868160cc3642e931c74624e73f9d16"
+    },
+    {
+      "module": "FourColor.Engine.KempeChunk",
+      "path": "FourColor/Engine/KempeChunk.lean",
+      "sha256": "c424c7917fb84dfc7b4839c9796318545dbb4a40cc458a29f328e8d17d823f00"
+    },
+    {
+      "module": "FourColor.Engine.KempeStep",
+      "path": "FourColor/Engine/KempeStep.lean",
+      "sha256": "24e9b244013299490ea51ec37d4b078b06e9d633417660fdcbda2e75ef418d4b"
+    },
+    {
+      "module": "FourColor.Engine.Layout",
+      "path": "FourColor/Engine/Layout.lean",
+      "sha256": "012822ba13e4212bbeac4fd16e67e1c04aa384e0e18c6ccfa9f5518f98684c03"
+    },
+    {
+      "module": "FourColor.Engine.Matching",
+      "path": "FourColor/Engine/Matching.lean",
+      "sha256": "92f7e5c8312ec8d5d152d3ac733b16e4717ee018cffe314f207579a7ce7cb9a0"
+    },
+    {
+      "module": "FourColor.Engine.NetSplit",
+      "path": "FourColor/Engine/NetSplit.lean",
+      "sha256": "2ffd65da382f816b6ff319c6a638a4c45388c619e23d6ff679dc7bdd79060566"
+    },
+    {
+      "module": "FourColor.Engine.Network",
+      "path": "FourColor/Engine/Network.lean",
+      "sha256": "3881b19c16a732bea42f13f98167d78a6741e66f3f34c343abf9dc1ba48d686f"
+    },
+    {
+      "module": "FourColor.Engine.Reducible",
+      "path": "FourColor/Engine/Reducible.lean",
+      "sha256": "a766ce647599fee2beb3d381be7bd16d2d4e74d6ee4b9ca99aae7525fe552fe2"
+    },
+    {
+      "module": "FourColor.Engine.Round",
+      "path": "FourColor/Engine/Round.lean",
+      "sha256": "9815b08e171a24b1d8f6253c5d8b36b45d8950184132391b8862d365f0ba09a5"
+    },
+    {
+      "module": "FourColor.Engine.SetLevel",
+      "path": "FourColor/Engine/SetLevel.lean",
+      "sha256": "c13260620aa6e95d163b6b64787eef6f138748957db903cb6963d64e3b3a4865"
+    },
+    {
+      "module": "FourColor.Engine.Succ",
+      "path": "FourColor/Engine/Succ.lean",
+      "sha256": "68b0f01de780551d4a93d6d6e7f4d4c2d0fe263e80618535e753bfa82b6a9899"
+    },
+    {
+      "module": "FourColor.Engine.SuccSpec",
+      "path": "FourColor/Engine/SuccSpec.lean",
+      "sha256": "44a0301e1135af7b85d18bbdace7f7587253414ba9afd18a056995b1d32c4a94"
+    },
+    {
+      "module": "FourColor.FinGraph",
+      "path": "FourColor/FinGraph.lean",
+      "sha256": "6a8a888c0998514b6899dab5ee68d0cc7b241074e94216509d890064856bdb2f"
+    },
+    {
+      "module": "FourColor.Geometry",
+      "path": "FourColor/Geometry.lean",
+      "sha256": "d08861018be4dedb281b91616b7347d517fb34071a97fb00b128793c9a519e46"
+    },
+    {
+      "module": "FourColor.Hypermap",
+      "path": "FourColor/Hypermap.lean",
+      "sha256": "b2cfd115a754b36c4a90d83c0d51b33f7951af5e1e9c663a7464f6ab87e29e19"
+    },
+    {
+      "module": "FourColor.Jordan",
+      "path": "FourColor/Jordan.lean",
+      "sha256": "d37bfecbe7e4a4af320cbda535ff6c0f97146040c25b5c98fffbcac3006f9566"
+    },
+    {
+      "module": "FourColor.Jordan.EulerTree",
+      "path": "FourColor/Jordan/EulerTree.lean",
+      "sha256": "53596fb3e98fb38b2056eb217a84ae11a2f0e6ec2423b49b184af40e9199f43a"
+    },
+    {
+      "module": "FourColor.Jordan.EvenGenus",
+      "path": "FourColor/Jordan/EvenGenus.lean",
+      "sha256": "b6a9e46f2f48f84c15e2049fb244ded0bbaa4413d4647d0b6d3943aa89763ba8"
+    },
+    {
+      "module": "FourColor.Jordan.PlanarJordan",
+      "path": "FourColor/Jordan/PlanarJordan.lean",
+      "sha256": "8001f41e634f78d7ded9ba13f7ebd099d55364265bf58b735e0a1c47bcdece1f"
+    },
+    {
+      "module": "FourColor.Reducibility.Nets10",
+      "path": "FourColor/Reducibility/Nets10.lean",
+      "sha256": "12fc9270db82105ed157ae479fc716a75d7665f5c0d469b6d849c181ff355b67"
+    },
+    {
+      "module": "FourColor.Reducibility.Nets14",
+      "path": "FourColor/Reducibility/Nets14.lean",
+      "sha256": "8924b8701e0c4c3bce355a12aa9fc6f76528df25def2cb7bb2bcb8c0a1cbf60c"
+    },
+    {
+      "module": "FourColor.Reducibility.Nets6",
+      "path": "FourColor/Reducibility/Nets6.lean",
+      "sha256": "385e42e3153ba8b517b2286c549daeb3d0960c7b748b3c0260a3c37913741ba7"
+    },
+    {
+      "module": "FourColor.Seq",
+      "path": "FourColor/Seq.lean",
+      "sha256": "61a8439be72447bda23a279ff9fb8671987355ca3867ec1eb06b67382232a454"
+    },
+    {
+      "module": "FourColor.Walkup.Basic",
+      "path": "FourColor/Walkup/Basic.lean",
+      "sha256": "31362c15c3fc2fdb60cf79015e0abe1943773a6cd044a7e6052a1d29799d8862"
+    },
+    {
+      "module": "FourColor.Walkup.Comp",
+      "path": "FourColor/Walkup/Comp.lean",
+      "sha256": "9e2e591b5a6c0e01aaa23dc54ea2c91316bc7a71ee593fc5274812225300c0fc"
+    },
+    {
+      "module": "FourColor.Walkup.Edge",
+      "path": "FourColor/Walkup/Edge.lean",
+      "sha256": "134e93bfce33cc1a8cf6c9f61d1086ef9af2f987c0462a12c98e46efa8a034f3"
+    },
+    {
+      "module": "FourColor.Walkup.Genus",
+      "path": "FourColor/Walkup/Genus.lean",
+      "sha256": "b9362299f2cab4a2821508db52e8b4dc6b57d9e95a8683b35b99144232a7cc61"
+    },
+    {
+      "module": "FourColor.Walkup.Jordan",
+      "path": "FourColor/Walkup/Jordan.lean",
+      "sha256": "2d9988e15b53ca7b02c7dbae1267dea2dfa1bd9c6dd18b26dbb1c2e7a474c0a5"
+    }
+  ],
+  "cache_imports": [
+    "Mathlib.Data.Fintype.Defs",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.Infix",
+    "Mathlib.Data.List.Iterate",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.List.Perm.Basic",
+    "Mathlib.Data.List.Rotate",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Set.Card",
+    "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "Mathlib.Logic.Relation",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Zify"
+  ],
+  "certificate_input_wrappers": [
+    {
+      "path": "benchmarks/upstream-fixtures/Cf001.lean",
+      "sha256": "03f8076d811f1a4d895c8e188a1f74d2dd7e4e5c5b51d8a0b3e5c4ca3521108f"
+    },
+    {
+      "path": "benchmarks/upstream-fixtures/Cf009.lean",
+      "sha256": "ef5a2ff5cdeb4cfa9d29666bb7d069ee125c6a8dee8db8c9ccc318eaa5d5a04b"
+    },
+    {
+      "path": "benchmarks/upstream-fixtures/Cf511.lean",
+      "sha256": "385d0755da1b47647bc65029b3ad84e7274ae6e169b0d4c7123cb6486c1d207d"
+    }
+  ],
+  "hash_format": "SHA-256 of LF-normalized source bytes"
+}

@@ -1,0 +1,3 @@
+upstream/fourcolor/**/*.lean text eol=lf
+benchmarks/upstream-fixtures/*.lean text eol=lf
+FourColorInsight/ProductionGenerator.lean text eol=lf

@@ -16,6 +16,7 @@ $visual = Join-Path $PaperResults 'visual-review.txt'
 $verification = Get-Content -LiteralPath (Join-Path $VerificationResults 'verification.json') -Raw | ConvertFrom-Json
 $review = Get-Content -LiteralPath $visual -Raw
 if ($verification.source_commit -cne $SourceCommit -or $verification.verification_status -cne 'pass' -or
+    $verification.source_binding -cne 'clean-git-worktree' -or
     $review -cnotmatch '^Page review: PASS\b' -or !$review.Contains($SourceCommit)) { throw 'Release gates are incomplete.' }
 $pdf = Join-Path $PaperResults 'paper.pdf'
 $hash = (Get-FileHash -LiteralPath $pdf -Algorithm SHA256).Hash
@@ -33,13 +34,13 @@ try {
     Invoke-ResearchNative git @('archive','--format=zip','--prefix=source/',"--output=$archive",$SourceCommit) $log
     Expand-Archive -LiteralPath $archive -DestinationPath $stage.FullName
     $generated = New-Item -ItemType Directory -Path (Join-Path $stage.FullName 'generated')
-    foreach ($fn in 'verification.json','declaration-audit.ndjson','proof-dependencies.ndjson') {
+    foreach ($fn in 'verification.json','declaration-audit.ndjson','proof-dependencies.ndjson','production-space.csv') {
         Copy-Item -LiteralPath (Join-Path $VerificationResults $fn) -Destination $generated.FullName
     }
     $lines = @(
         "# $stem verification",
         '',
-        '**PARTIAL research release.**',
+        '**VERIFIED_SIMPLIFICATION of the final coverage check for the selected production certificates.**',
         '',
         "Verified source commit: $SourceCommit",
         '',
@@ -55,6 +56,34 @@ try {
         '## Published declarations and axiom sets',
         ''
     )
+    $production=@($verification.production_benchmark)
+    if($production.Count -ne 6){throw 'Expected all six production benchmark rows.'}
+    Copy-Item -LiteralPath (Join-Path $VerificationResults 'production-benchmark/summary.csv') -Destination (Join-Path $generated.FullName 'production-summary.csv')
+    $section=@(
+        '## Paired actual certificate runs',
+        '',
+        'Three alternating trials per arm. The Lean fixture verifies the final proof path and checks the axioms of the emitted C-reducibility theorem.',
+        '',
+        '| Configuration | Arm | Rounds | Checkpoint bytes | OLean bytes | Median final kernel ms | Median whole Lean ms | Median peak MiB |',
+        '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'
+    )
+    $sectionSpace=@(
+        '',
+        '| Configuration | Full layout slots | Compact layout slots | Actual contract traces | Checked representatives | Grade comparisons each |',
+        '| --- | ---: | ---: | ---: | ---: | ---: |'
+    )
+    foreach($row in $verification.production_space) {
+        $sectionSpace += "| $($row.configuration) | $($row.full_layout_slots) | $($row.half_layout_slots) | $($row.full_contract_traces) | $($row.half_contract_representatives) | $($row.full_grade_tests) |"
+    }
+    foreach($row in $production){
+        $mib=[Math]::Round(([double]$row.medianPeakLeanWorkingSetBytes)/1MB,1)
+        $section += "| $($row.fixture) | $($row.mode) | $($row.rounds) | $($row.checkpointBytes) | $($row.oleanBytes) | $($row.medianFinalKernelMs) | $($row.medianWallMs) | $mib |"
+    }
+    $section+=$sectionSpace
+    $section+=@('','Peak memory is Windows process peak working set for the direct Lean invocation. The wall and memory figures include the identical fixture-audit code in both arms. Final phase timings are emitted by the generator. Runtime and working-set changes are specific to the sampled configurations.','')
+    $insert=[Array]::IndexOf($lines,'## Published declarations and axiom sets')
+    if($insert -lt 0){throw 'Declaration heading missing.'}
+    $lines=@($lines[0..($insert-1)]) + $section + @($lines[$insert..($lines.Count-1)])
     foreach ($row in $verification.audit) {
         $listed = if (@($row.axioms).Count) { $row.axioms -join ', ' } else { 'none' }
         $lines += "- $($row.name) — $listed"
@@ -97,4 +126,3 @@ try {
     } | Set-Content -LiteralPath (Join-Path $Destination 'SHA256SUMS.txt') -Encoding utf8
 }
 finally { Pop-Location }
-
