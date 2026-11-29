@@ -229,8 +229,8 @@ run_cmd do
   let usesFinal := endpointInfo.value.getUsedConstantsAsSet.contains @@FourColor.CONFIG_final
   unless full != half && !(halfEq && halfOf) && usesFinal do
     throwError "unexpected direct reducibility proof path"
-  let lemma := if full then fullLemma else if halfOf then halfOfLemma else halfEqLemma
-  logInfo m!"CONFIG: certificate proof path full={full} half={half} uses_final={usesFinal} lemma={lemma.toString}"
+  let selectedFinalLemma := if full then fullLemma else if halfOf then halfOfLemma else halfEqLemma
+  logInfo m!"CONFIG: certificate proof path full={full} half={half} uses_final={usesFinal} lemma={selectedFinalLemma.toString}"
 
 #print axioms FourColor.CONFIG_reducible
 '@
@@ -458,7 +458,3 @@ Invoke-FourColorBuildLock {
     $summary | Export-Csv -LiteralPath (Join-Path $results 'summary.csv') -NoTypeInformation -Encoding utf8NoBOM
     $summary
 }
-
-
-
-
