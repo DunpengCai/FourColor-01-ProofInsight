@@ -31,7 +31,7 @@ $source = Join-Path $Destination "$stem-source.zip"
 Push-Location -LiteralPath $root
 try {
     $archive = Join-Path $stage.FullName '.tracked.zip'
-    Invoke-ResearchNative git @('archive','--format=zip','--prefix=source/',"--output=$archive",$SourceCommit) $log
+    Invoke-ResearchNative git @('-c','core.autocrlf=false','archive','--format=zip','--prefix=source/',"--output=$archive",$SourceCommit) $log
     Expand-Archive -LiteralPath $archive -DestinationPath $stage.FullName
     $generated = New-Item -ItemType Directory -Path (Join-Path $stage.FullName 'generated')
     foreach ($fn in 'verification.json','declaration-audit.ndjson','proof-dependencies.ndjson','production-space.csv') {
